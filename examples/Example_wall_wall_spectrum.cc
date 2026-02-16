@@ -183,7 +183,7 @@ void Solve(Action &D,LatticePropagator &source,LatticePropagator &propagator)
   LatticeFermion result5(FGrid);
   LatticeFermion result4(UGrid);
   
-  ConjugateGradient<LatticeFermion> CG(1.0e-12,100000);
+  ConjugateGradient<LatticeFermion> CG(1.0e-6,250);
   SchurRedBlackDiagTwoSolve<LatticeFermion> schur(CG);
   ZeroGuesser<LatticeFermion> ZG; // Could be a DeflatedGuesser if have eigenvectors
   std::cout<<GridLogMessage<< " source4 "<<norm2(source)<<std::endl;
@@ -356,6 +356,7 @@ int main (int argc, char ** argv)
     RealD b    = bs[m];
     RealD c    = cs[m];
     int   Ls   = Ls_s[m];
+    printf("Ls=%d Mass=%g M5=%g b=%g c=%g\n",Ls,(double)mass,(double)M5,(double)b,(double)c);
 
     if ( smeared_link[m] ) Utmp = Usmr;
     else                   Utmp = Umu;
