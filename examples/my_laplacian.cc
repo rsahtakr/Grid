@@ -154,9 +154,12 @@ int main(int argc, char** argv) {  // FIXED: Added argc, argv
     Field psi(&Grid);
     psi = Zero();
     
-    HermitianLinearOperator<laplacian_t, Field> HermOp(Laplacian);
-    CG<Field> cg(1.0e-10, 1000);
-    cg(HermOp, kronecker, psi);
+    // HermitianLinearOperator<laplacian_t, Field> HermOp(Laplacian);
+    // CG<Field> cg(1.0e-10, 1000);
+    // cg(HermOp, kronecker, psi);
+    NonHermitianLinearOperator<laplacian_t, Field> Op(Laplacian);
+    BiCGSTAB<Field> bicgstab(1.0e-5, 100000,false);
+    bicgstab(Op,kronecker,psi);
 
     // Verify solution
     Field r(&Grid);  // FIXED: Consistent variable name 'r'
