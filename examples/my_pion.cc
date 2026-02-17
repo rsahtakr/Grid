@@ -129,10 +129,12 @@ void SolveAction(Action &D, LatticePropagator &source,
   FermionField Mdag_src(UGrid);
 
   // Create the operator wrapper
-  MdagMLinearOperator<Action, FermionField> HermOp(D);
+  // MdagMLineaOperator<Action, FermionField> HermOp(D);
+  NonHermitianLinearOperator<Action, FermionField> Op(D);
 
   //  Setup the solver
-  CG<FermionField> cg(1.0e-10, 1000);
+  // CG<FermionField> cg(1.0e-10, 1000);
+  BiCGSTAB<FermionField> bicgstab(1.0e-5, 100000,false);
 
   propagator = Zero();
 
@@ -141,11 +143,12 @@ void SolveAction(Action &D, LatticePropagator &source,
       PropToFerm<Action>(src, source, s, c);
       result = Zero();
 
-      //  Prepare the RHS: Mdag * src
-      D.Mdag(src, Mdag_src);
+      // //  Prepare the RHS: Mdag * src
+      // D.Mdag(src, Mdag_src);
 
-      // CALL the solver with the OPERATOR, not the Action
-      cg(HermOp, Mdag_src, result);
+      // // CALL the solver with the OPERATOR, not the Action
+      // cg(HermOp, Mdag_src, result);
+      bicgstab(Op,src,result);
 
       FermToProp<Action>(propagator, result, s, c);
     }
@@ -219,7 +222,7 @@ int main(int argc, char **argv) {
             << std::endl;
 
   // Wilson Clover action
-  RealD mass = 0.0;
+  RealD mass = -0.75;
   std::vector<Grid::Complex> boundary = {1, 1, 1, 1};
 
   typedef Grid::WilsonCloverFermionD FermionAction;
